@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 226" width="100%" height="226" fill="none">
+  <defs>
+    <!-- Rounded ClipPath for Stacked Progress Bar -->
+    <clipPath id="stack-bar-clip">
+      <rect x="36.0" y="66.0" width="728.0" height="12.0" rx="6" />
+    </clipPath>
+
+    <!-- Subtle Light Sheen Sweeping Across the Stacked Bar -->
+    <linearGradient id="bar-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <style>
+      :root {
+        /* Material 3 Dynamic Tokens - Light Theme */
+        --md-sys-color-surface-container: #F7F2FA;
+        --md-sys-color-on-surface: #1D1B20;
+        --md-sys-color-on-surface-variant: #49454F;
+        --md-sys-color-outline: #79747E;
+        --md-sys-color-primary: #6750A4;
+        --md-sys-color-secondary-container: #E8DEF8;
+        --md-sys-color-on-secondary-container: #1D192B;
+        --track-bg: rgba(121, 116, 126, 0.16);
+        --lang-0: #2B6CB0;
+        --lang-1: #C79100;
+        --lang-2: #6750A4;
+        --lang-3: #00796B;
+        --lang-4: #C2185B;
+        --lang-5: #5C5F66;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          /* Material 3 Dynamic Tokens - Dark Theme */
+          --md-sys-color-surface-container: #1E1A22;
+          --md-sys-color-on-surface: #E6E0E9;
+          --md-sys-color-on-surface-variant: #CAC4D0;
+          --md-sys-color-outline: #938F99;
+          --md-sys-color-primary: #D0BCFF;
+          --md-sys-color-secondary-container: #383044;
+          --md-sys-color-on-secondary-container: #E8DEF8;
+          --track-bg: rgba(147, 143, 153, 0.18);
+          --lang-0: #60A5FA;
+          --lang-1: #FACC15;
+          --lang-2: #C084FC;
+          --lang-3: #2DD4BF;
+          --lang-4: #FF5C8D;
+          --lang-5: #A1A1AA;
+        }
+      }
+
+      .m3-surface {
+        fill: transparent;
+        stroke: none;
+      }
+
+      .section-title {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.15px;
+        fill: var(--md-sys-color-primary);
+      }
+
+      .metric-pill {
+        fill: var(--md-sys-color-secondary-container);
+      }
+
+      .metric-pill-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        fill: var(--md-sys-color-on-secondary-container);
+        text-anchor: middle;
+      }
+
+      .lang-name {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0.1px;
+        fill: var(--md-sys-color-on-surface);
+      }
+
+      .lang-bytes {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        fill: var(--md-sys-color-outline);
+        text-anchor: end;
+      }
+
+      .lang-pct {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        fill: var(--md-sys-color-primary);
+        text-anchor: end;
+      }
+
+      .meter-track {
+        fill: var(--track-bg);
+      }
+
+      /* ==================== MOTION: STACKED FILL + AMBIENT SHEEN ==================== */
+      @keyframes fadeRise {
+        0%   { opacity: 0; transform: translateY(6px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes growX {
+        0%   { transform: scaleX(0); }
+        100% { transform: scaleX(1); }
+      }
+
+      @keyframes sheenSweep {
+        0%        { transform: translateX(-180px); opacity: 0; }
+        8%        { opacity: 1; }
+        32%       { transform: translateX(800px); opacity: 1; }
+        36%, 100% { transform: translateX(800px); opacity: 0; }
+      }
+
+      @keyframes dotPulse {
+        0%, 100% { transform: scale(1);   opacity: 0.45; }
+        50%      { transform: scale(1.9); opacity: 0; }
+      }
+
+      .head-enter {
+        animation: fadeRise 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .pill-enter {
+        animation: fadeRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .stack-bar-grow {
+        transform-origin: 36.0px 66.0px;
+        animation: growX 780ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+      }
+
+      .bar-sheen-rect {
+        fill: url(#bar-sheen);
+        animation: sheenSweep 6s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+      }
+
+      .lang-item {
+        animation: fadeRise 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .meter-fill {
+        transform-origin: 0px 0px;
+        animation: growX 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .top-lang-pulse {
+        transform-origin: 5px -4px;
+        animation: dotPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1s infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .head-enter,
+        .pill-enter,
+        .stack-bar-grow,
+        .bar-sheen-rect,
+        .lang-item,
+        .meter-fill,
+        .top-lang-pulse {
+          animation: none !important;
+          transform: none !important;
+        }
+        .head-enter,
+        .pill-enter,
+        .lang-item { opacity: 1 !important; }
+        .bar-sheen-rect,
+        .top-lang-pulse { opacity: 0 !important; }
+      }
+    </style>
+  </defs>
+
+  <!-- M3 Surface Container (800x226, rx=28) -->
+  <rect x="1" y="1" width="798" height="224" rx="28" class="m3-surface" />
+
+  <!-- ==================== HEADER + METRIC PILLS ==================== -->
+  <g transform="translate(0, 40)">
+    <g class="head-enter" transform="translate(36, 0)">
+      <!-- Layers / Code Spectrum Icon (20x20) -->
+      <g transform="translate(0, -17) scale(0.03125)" fill="var(--md-sys-color-primary)">
+        <path d="M294.5 70.6C310.7 61.8 329.3 61.8 345.5 70.6L553.5 182.6C567.3 190 576 204.4 576 220C576 235.6 567.3 250 553.5 257.4L345.5 369.4C329.3 378.2 310.7 378.2 294.5 369.4L86.5 257.4C72.7 250 64 235.6 64 220C64 204.4 72.7 190 86.5 182.6L294.5 70.6zM137.4 334.6L294.5 419.2C310.7 427.9 329.3 427.9 345.5 419.2L502.6 334.6L553.5 362C567.3 369.4 576 383.8 576 399.4C576 415 567.3 429.4 553.5 436.8L345.5 548.8C329.3 557.6 310.7 557.6 294.5 548.8L86.5 436.8C72.7 429.4 64 415 64 399.4C64 383.8 72.7 369.4 86.5 362L137.4 334.6z"/>
+      </g>
+      <text x="28" y="0" class="section-title">Top Languages</text>
+    </g>
+
+    <!-- Right-aligned M3 Summary Metric Pills -->
+    <g id="metric-pills">
+      <g transform="translate(508.0, -18)">
+        <g class="pill-enter" style="animation-delay: 90ms;">
+          <rect x="0" y="0" width="84" height="24" rx="12" class="metric-pill" />
+          <text x="42.0" y="16" class="metric-pill-text">18 Repos</text>
+        </g>
+      </g>
+      <g transform="translate(600.0, -18)">
+        <g class="pill-enter" style="animation-delay: 145ms;">
+          <rect x="0" y="0" width="76" height="24" rx="12" class="metric-pill" />
+          <text x="38.0" y="16" class="metric-pill-text">6 Stars</text>
+        </g>
+      </g>
+      <g transform="translate(684.0, -18)">
+        <g class="pill-enter" style="animation-delay: 200ms;">
+          <rect x="0" y="0" width="80" height="24" rx="12" class="metric-pill" />
+          <text x="40.0" y="16" class="metric-pill-text">9 Langs</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== STACKED PROPORTIONAL BAR ==================== -->
+  <g clip-path="url(#stack-bar-clip)">
+    <rect x="36.0" y="66.0" width="728.0" height="12.0" class="meter-track" />
+    <g class="stack-bar-grow">
+      <rect x="36.0" y="66.0" width="296.3" height="12.0" fill="var(--lang-0)" />
+      <rect x="334.3" y="66.0" width="166.5" height="12.0" fill="var(--lang-1)" />
+      <rect x="502.8" y="66.0" width="102.7" height="12.0" fill="var(--lang-2)" />
+      <rect x="607.4" y="66.0" width="59.4" height="12.0" fill="var(--lang-3)" />
+      <rect x="668.9" y="66.0" width="29.2" height="12.0" fill="var(--lang-4)" />
+      <rect x="700.0" y="66.0" width="64.0" height="12.0" fill="var(--lang-5)" />
+    </g>
+    <rect x="0" y="66.0" width="160" height="12.0" class="bar-sheen-rect" aria-hidden="true" />
+  </g>
+
+  <!-- ==================== 2-COLUMN LANGUAGE BREAKDOWN ==================== -->
+  <g id="language-grid">
+    <g transform="translate(36.0, 108.0)">
+      <g class="lang-item" style="animation-delay: 140ms;">
+        <circle cx="5" cy="-4" r="5" fill="var(--lang-0)" class="top-lang-pulse" aria-hidden="true" />
+        <circle cx="5" cy="-4" r="4.5" fill="var(--lang-0)" />
+        <text x="18" y="0" class="lang-name">TypeScript</text>
+        <text x="288.0" y="0" class="lang-bytes">220 KB</text>
+        <text x="344.0" y="0" class="lang-pct">41.3%</text>
+        <!-- Slim M3 Meter Track & Fill -->
+        <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
+        <g transform="translate(0, 9)">
+          <rect x="0" y="0" width="141.9" height="5" rx="2.5" fill="var(--lang-0)" class="meter-fill" style="animation-delay: 220ms;" />
+        </g>
+      </g>
+    </g>
+    <g transform="translate(420.0, 108.0)">
+      <g class="lang-item" style="animation-delay: 195ms;">
+        
+        <circle cx="5" cy="-4" r="4.5" fill="var(--lang-1)" />
+        <text x="18" y="0" class="lang-name">JavaScript</text>
+        <text x="288.0" y="0" class="lang-bytes">123 KB</text>
+        <text x="344.0" y="0" class="lang-pct">23.2%</text>
+        <!-- Slim M3 Meter Track & Fill -->
+        <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
+        <g transform="translate(0, 9)">
+          <rect x="0" y="0" width="79.8" height="5" rx="2.5" fill="var(--lang-1)" class="meter-fill" style="animation-delay: 285ms;" />
+        </g>
+      </g>
+    </g>
+    <g transform="translate(36.0, 146.0)">
+      <g class="lang-item" style="animation-delay: 250ms;">
+        
+        <circle cx="5" cy="-4" r="4.5" fill="var(--lang-2)" />
+        <text x="18" y="0" class="lang-name">CSS</text>
+        <text x="288.0" y="0" class="lang-bytes">76 KB</text>
+        <text x="344.0" y="0" class="lang-pct">14.3%</text>
+        <!-- Slim M3 Meter Track & Fill -->
+        <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
+        <g transform="translate(0, 9)">
+          <rect x="0" y="0" width="49.2" height="5" rx="2.5" fill="var(--lang-2)" class="meter-fill" style="animation-delay: 350ms;" />
+        </g>
+      </g>
+    </g>
+    <g transform="translate(420.0, 146.0)">
+      <g class="lang-item" style="animation-delay: 305ms;">
+        
+        <circle cx="5" cy="-4" r="4.5" fill="var(--lang-3)" />
+        <text x="18" y="0" class="lang-name">AutoHotkey</text>
+        <text x="288.0" y="0" class="lang-bytes">44 KB</text>
+        <text x="344.0" y="0" class="lang-pct">8.3%</text>
+        <!-- Slim M3 Meter Track & Fill -->
+        <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
+        <g transform="translate(0, 9)">
+          <rect x="0" y="0" width="28.5" height="5" rx="2.5" fill="var(--lang-3)" class="meter-fill" style="animation-delay: 415ms;" />
+        </g>
+      </g>
+    </g>
+    <g transform="translate(36.0, 184.0)">
+      <g class="lang-item" style="animation-delay: 360ms;">
+        
+        <circle cx="5" cy="-4" r="4.5" fill="var(--lang-4)" />
+        <text x="18" y="0" class="lang-name">Astro</text>
+        <text x="288.0" y="0" class="lang-bytes">22 KB</text>
+        <text x="344.0" y="0" class="lang-pct">4.1%</text>
+        <!-- Slim M3 Meter Track & Fill -->
+        <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
+        <g transform="translate(0, 9)">
+          <rect x="0" y="0" width="14.0" height="5" rx="2.5" fill="var(--lang-4)" class="meter-fill" style="animation-delay: 480ms;" />
+        </g>
+      </g>
+    </g>
+    <g transform="translate(420.0, 184.0)">
+      <g class="lang-item" style="animation-delay: 415ms;">
+        
+        <circle cx="5" cy="-4" r="4.5" fill="var(--lang-5)" />
+        <text x="18" y="0" class="lang-name">Other</text>
+        <text x="288.0" y="0" class="lang-bytes">47 KB</text>
+        <text x="344.0" y="0" class="lang-pct">8.9%</text>
+        <!-- Slim M3 Meter Track & Fill -->
+        <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
+        <g transform="translate(0, 9)">
+          <rect x="0" y="0" width="30.7" height="5" rx="2.5" fill="var(--lang-5)" class="meter-fill" style="animation-delay: 545ms;" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

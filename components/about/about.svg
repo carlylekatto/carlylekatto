@@ -57,6 +57,52 @@
       .card-accent-dot {
         fill: var(--md-sys-color-primary);
       }
+
+      /* ==================== MOTION: M3 SMOOTH + TERMINAL PULSE ==================== */
+      @keyframes fadeRise {
+        0% {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes terminalBlink {
+        0%, 44%   { opacity: 1; }
+        50%, 94%  { opacity: 0.12; }
+        100%      { opacity: 1; }
+      }
+
+      .head-enter {
+        animation: fadeRise 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* Non-uniform shrinking stagger (organic wave, settles under 650ms total) */
+      .bio-line-1 { animation: fadeRise 440ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+      .bio-line-2 { animation: fadeRise 440ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+      .bio-line-3 { animation: fadeRise 440ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; }
+      .bio-line-4 { animation: fadeRise 440ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both; }
+
+      .term-cursor {
+        fill: var(--md-sys-color-primary);
+        animation: terminalBlink 1.15s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .head-enter,
+        .bio-line-1,
+        .bio-line-2,
+        .bio-line-3,
+        .bio-line-4,
+        .term-cursor {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
     </style>
   </defs>
 
@@ -65,20 +111,22 @@
 
   <!-- Card Content -->
   <g transform="translate(36, 40)">
-    <!-- Header with square-terminal Icon -->
-    <g transform="translate(0, 0)">
+    <!-- Header with square-terminal Icon + Live Cursor -->
+    <g class="head-enter" transform="translate(0, 0)">
       <g transform="translate(0, -17) scale(0.03125)" fill="var(--md-sys-color-primary)">
         <path d="M96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM167 223C157.6 232.4 157.6 247.6 167 256.9L230 319.9L167 382.9C157.6 392.3 157.6 407.5 167 416.8C176.4 426.1 191.6 426.2 200.9 416.8L280.9 336.8C290.3 327.4 290.3 312.2 280.9 302.9L200.9 222.9C191.5 213.5 176.3 213.5 167 222.9zM312 400C298.7 400 288 410.7 288 424C288 437.3 298.7 448 312 448L456 448C469.3 448 480 437.3 480 424C480 410.7 469.3 400 456 400L312 400z"/>
       </g>
       <text x="28" y="0" class="section-title">About me</text>
+      <!-- Blinking M3 Terminal Cursor -->
+      <rect x="125" y="-15" width="2.6" height="17" rx="1.3" class="term-cursor" aria-hidden="true" />
     </g>
 
-    <!-- Bio Description Paragraph (4 balanced lines) -->
-    <text x="0" y="38" class="about-body">
-      <tspan x="0" dy="0">I'm a <tspan class="highlight">full-stack dev</tspan> building web apps, handy automations, and personal projects.</tspan>
-      <tspan x="0" dy="26">I work mostly with <tspan class="highlight">React</tspan>, focusing on snappy user experiences and reliable code.</tspan>
-      <tspan x="0" dy="26">I pick simple, pragmatic solutions over clever tricks that break the next morning.</tspan>
-      <tspan x="0" dy="26">Powered by <tspan class="highlight">EDM</tspan> — tight rhythms, clean loops, and logic that drops right on beat.</tspan>
-    </text>
+    <!-- Bio Description Paragraph (4 balanced lines, staggered smooth reveal) -->
+    <g transform="translate(0, 38)">
+      <text x="0" y="0" class="about-body bio-line-1">I'm a <tspan class="highlight">full-stack dev</tspan> building web apps, handy automations, and personal projects.</text>
+      <text x="0" y="26" class="about-body bio-line-2">I work mostly with <tspan class="highlight">React</tspan>, focusing on snappy user experiences and reliable code.</text>
+      <text x="0" y="52" class="about-body bio-line-3">I pick simple, pragmatic solutions over clever tricks that break the next morning.</text>
+      <text x="0" y="78" class="about-body bio-line-4">Powered by <tspan class="highlight">EDM</tspan> — tight rhythms, clean loops, and logic that drops right on beat.</text>
+    </g>
   </g>
 </svg>

@@ -22,12 +22,27 @@
         --md-sys-color-surface-container: #F7F2FA;
         --md-sys-color-outline-variant: #D0C9D6;
         --md-sys-color-primary: #6750A4;
-        
+        --md-sys-color-on-surface: #1D1B20;
+
         /* Logic persona tokens */
         --logic-accent: #3752A6;
-        
+
         /* Bass persona tokens */
         --bass-accent: #9A255B;
+
+        /* KATT-01 Turntable tokens - Light Theme */
+        --vinyl-body: #201B26;
+        --vinyl-rim: #473E54;
+        --vinyl-groove: rgba(255, 255, 255, 0.14);
+        --vinyl-highlight: rgba(234, 221, 255, 0.42);
+        --vinyl-core: #17131C;
+        --cat-fill: #F3EDF7;
+        --eye-logic: #3B82F6;
+        --eye-bass: #EC4899;
+        --arm-metal: #675C75;
+        --arm-head: #2B2433;
+        --fader-track: rgba(103, 80, 164, 0.22);
+        --fader-thumb: #6750A4;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -36,12 +51,27 @@
           --md-sys-color-surface-container: #1E1A22;
           --md-sys-color-outline-variant: #3B3442;
           --md-sys-color-primary: #D0BCFF;
-          
+          --md-sys-color-on-surface: #E6E0E9;
+
           /* Logic persona tokens */
           --logic-accent: #9EBAFF;
-          
+
           /* Bass persona tokens */
           --bass-accent: #FF7FA6;
+
+          /* KATT-01 Turntable tokens - Dark Theme */
+          --vinyl-body: #16121C;
+          --vinyl-rim: #493F59;
+          --vinyl-groove: rgba(208, 188, 255, 0.14);
+          --vinyl-highlight: rgba(208, 188, 255, 0.48);
+          --vinyl-core: #120E17;
+          --cat-fill: #EDE7F6;
+          --eye-logic: #60A5FA;
+          --eye-bass: #FF5C93;
+          --arm-metal: #ABA2B8;
+          --arm-head: #E6E0E9;
+          --fader-track: rgba(208, 188, 255, 0.20);
+          --fader-thumb: #D0BCFF;
         }
       }
 
@@ -58,6 +88,15 @@
         font-weight: 400;
         font-size: 72px;
         fill: var(--md-sys-color-primary);
+      }
+
+      .molle-sheen {
+        font-family: 'Molle', cursive, sans-serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 72px;
+        fill: url(#katt-sheen-grad);
+        opacity: 0.9;
       }
 
       /* 2. Slogan Typography and Flow */
@@ -77,15 +116,308 @@
         fill: var(--bass-accent);
       }
 
-      .slogan-group {
-        transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
-        transform-origin: center;
+      /* ==================== MOTION: M3 SMOOTH + EDM RHYTHM ==================== */
+      @keyframes enterRise {
+        0% {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
-      .slogan-group:hover {
-        transform: scale(1.03);
+      @keyframes logicPulse {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        45% {
+          opacity: 0.85;
+          transform: scale(1);
+        }
+        55% {
+          opacity: 1;
+          transform: scale(1.07);
+        }
+        70% {
+          opacity: 0.95;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes bassGroove {
+        0%, 100% {
+          transform: rotate(-10deg) scale(1);
+        }
+        25% {
+          transform: rotate(-4deg) scale(1.08);
+        }
+        50% {
+          transform: rotate(-12deg) scale(0.98);
+        }
+        75% {
+          transform: rotate(-5deg) scale(1.06);
+        }
+      }
+
+      @keyframes deckEnter {
+        0% {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* 33 1/3 RPM continuous clockwise platter rotation (4.5s) */
+      @keyframes vinylSpin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+
+      /* Counter-clockwise outer Logic circuit orbit (16s) */
+      @keyframes logicOrbit {
+        from { transform: rotate(360deg); }
+        to   { transform: rotate(0deg); }
+      }
+
+      /* Subtle anisotropic studio specular wobble on vinyl */
+      @keyframes specularGlint {
+        0%, 100% { transform: rotate(-6deg); opacity: 0.16; }
+        50%      { transform: rotate(6deg);  opacity: 0.26; }
+      }
+
+      /* Concentric sub-bass pressure rings radiating outward */
+      @keyframes bassWave {
+        0%   { transform: scale(0.96); opacity: 0.42; }
+        78%  { transform: scale(1.38); opacity: 0; }
+        100% { transform: scale(1.38); opacity: 0; }
+      }
+
+      /* Floating gyroscopic Katt emblem nodding on the 2s bass bar */
+      @keyframes kattNod {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        25%      { transform: translateY(-1.3px) rotate(-3.5deg); }
+        50%      { transform: translateY(0.3px) rotate(0.5deg); }
+        75%      { transform: translateY(-1.0px) rotate(3deg); }
+      }
+
+      /* Natural asymmetric cat blink with playful micro double-blink */
+      @keyframes kattBlink {
+        0%, 82%, 89%, 96%, 100% { transform: scaleY(1); }
+        85.5%                   { transform: scaleY(0.08); }
+        92.5%                   { transform: scaleY(0.10); }
+      }
+
+      /* Precision tonearm micro-tracking over spinning grooves */
+      @keyframes armTrack {
+        0%, 100% { transform: rotate(0deg); }
+        38%      { transform: rotate(1.6deg); }
+        72%      { transform: rotate(-0.7deg); }
+      }
+
+      /* Stylus contact spark pulse + rising signal motes */
+      @keyframes stylusPulse {
+        0%, 100% { transform: scale(0.88); opacity: 0.72; }
+        50%      { transform: scale(1.35); opacity: 1; }
+      }
+
+      @keyframes sparkFloatA {
+        0%   { transform: translate(0px, 0px) scale(0.7); opacity: 0; }
+        18%  { opacity: 0.95; }
+        100% { transform: translate(11px, -22px) scale(0.35); opacity: 0; }
+      }
+
+      @keyframes sparkFloatB {
+        0%   { transform: translate(0px, 0px) scale(0.65); opacity: 0; }
+        22%  { opacity: 0.9; }
+        100% { transform: translate(18px, -14px) scale(0.3); opacity: 0; }
+      }
+
+      /* Teenage Engineering style live pitch fader glide + BPM LED */
+      @keyframes faderGlide {
+        0%, 100% { transform: translateY(0px); }
+        42%      { transform: translateY(-10px); }
+        76%      { transform: translateY(7px); }
+      }
+
+      @keyframes ledBeat {
+        0%, 100% { opacity: 0.35; transform: scale(0.9); }
+        18%      { opacity: 1;    transform: scale(1.2); }
+        45%      { opacity: 0.45; transform: scale(0.95); }
+      }
+
+      .title-enter {
+        animation: enterRise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .logic-enter {
+        animation: enterRise 480ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+      }
+
+      .bass-enter {
+        animation: enterRise 480ms cubic-bezier(0.22, 1, 0.36, 1) 190ms both;
+      }
+
+      .logic-icon-anim {
+        transform-origin: 10px 10px;
+        animation: logicPulse 4s cubic-bezier(0.45, 0, 0.55, 1) 0.8s infinite;
+      }
+
+      .bass-icon-anim {
+        transform-origin: 10px 10px;
+        animation: bassGroove 2s cubic-bezier(0.45, 0, 0.55, 1) 0.8s infinite;
+      }
+
+      /* KATT-01 Turntable module classes */
+      .deck-enter {
+        transform-origin: 636px 80px;
+        animation: deckEnter 620ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+      }
+
+      .bass-wave {
+        fill: none;
+        stroke: var(--bass-accent);
+        stroke-width: 1.4px;
+        transform-origin: 0px 0px;
+        opacity: 0;
+      }
+      .wave-1 { animation: bassWave 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s infinite; }
+      .wave-2 { animation: bassWave 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.8s infinite; }
+
+      .logic-orbit-ring {
+        transform-origin: 0px 0px;
+        animation: logicOrbit 18s linear infinite;
+      }
+
+      .vinyl-spin {
+        transform-origin: 0px 0px;
+        animation: vinylSpin 4.5s linear infinite;
+      }
+
+      .vinyl-glint {
+        opacity: 0.22;
+        transform-origin: 0px 0px;
+        animation: specularGlint 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      .katt-nod {
+        transform-origin: 0px 0px;
+        animation: kattNod 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      .katt-eyes {
+        transform-origin: 0px 0.6px;
+        animation: kattBlink 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      .tonearm-pivot {
+        transform-origin: 0px 0px;
+        animation: armTrack 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      .stylus-glow {
+        transform-origin: 0px 0px;
+        animation: stylusPulse 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      .spark-a {
+        transform-origin: 0px 0px;
+        animation: sparkFloatA 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s infinite;
+      }
+
+      .spark-b {
+        transform-origin: 0px 0px;
+        animation: sparkFloatB 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s infinite;
+      }
+
+      .fader-thumb-anim {
+        animation: faderGlide 5.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      .deck-led {
+        transform-origin: 0px 0px;
+        animation: ledBeat 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      .deck-stamp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        fill: var(--md-sys-color-primary);
+        opacity: 0.65;
+        text-anchor: end;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .title-enter,
+        .logic-enter,
+        .bass-enter,
+        .logic-icon-anim,
+        .bass-icon-anim,
+        .deck-enter,
+        .bass-wave,
+        .logic-orbit-ring,
+        .vinyl-spin,
+        .vinyl-glint,
+        .katt-nod,
+        .katt-eyes,
+        .tonearm-pivot,
+        .stylus-glow,
+        .spark-a,
+        .spark-b,
+        .fader-thumb-anim,
+        .deck-led {
+          animation: none !important;
+          transform: none !important;
+        }
+        .title-enter,
+        .logic-enter,
+        .bass-enter,
+        .deck-enter,
+        .deck-led,
+        .stylus-glow {
+          opacity: 1 !important;
+        }
+        .bass-wave,
+        .spark-a,
+        .spark-b {
+          opacity: 0 !important;
+        }
+        .bass-icon-anim { transform: rotate(-10deg) !important; }
+        .molle-sheen { display: none; }
       }
     </style>
+
+    <!-- KATT-01 Scalloped Label Gradient (Logic Blue -> M3 Primary -> Bass Magenta) -->
+    <linearGradient id="katt-label-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--logic-accent)" />
+      <stop offset="50%" stop-color="var(--md-sys-color-primary)" />
+      <stop offset="100%" stop-color="var(--bass-accent)" />
+    </linearGradient>
+
+    <!-- Anisotropic Vinyl Studio Glint Gradient -->
+    <linearGradient id="vinyl-sheen-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#D0BCFF" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.7" />
+    </linearGradient>
+
+    <!-- Subtle Light-Sheen Gradient sweeping across the Katt wordmark every 6s -->
+    <linearGradient id="katt-sheen-grad" x1="-60%" y1="0%" x2="40%" y2="20%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      <animate attributeName="x1" values="-120%;120%;120%" keyTimes="0;0.32;1" dur="6s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="-20%;220%;220%" keyTimes="0;0.32;1" dur="6s" repeatCount="indefinite" />
+    </linearGradient>
   </defs>
 
   <!-- M3 Card Container (Shape: extra-large 28dp) -->
@@ -93,27 +425,158 @@
 
   <!-- 1. Name: Katt (Font Molle 72px) -->
   <g transform="translate(40, 90)">
-    <text x="0" y="0" class="molle-regular-italic">Katt</text>
+    <g class="title-enter">
+      <text x="0" y="0" class="molle-regular-italic">Katt</text>
+      <text x="0" y="0" class="molle-sheen" aria-hidden="true">Katt</text>
+    </g>
   </g>
 
-  <!-- 2. Slogan: Open, Natural and Creative Flow (No boxes, no slashes) -->
+  <!-- 2. Slogan: Open, Natural and Creative Flow -->
   <g transform="translate(40, 132)">
     <!-- Logic Clause -->
-    <g class="slogan-group" cursor="default">
-      <!-- Logic Binary Circuit Icon (20x20, perfectly vertically aligned) -->
-      <g transform="translate(0, -17) scale(0.03125)" fill="var(--logic-accent)">
-        <path d="M464 96L464 224L480 224C497.7 224 512 238.3 512 256C512 273.7 497.7 288 480 288L384 288C366.3 288 352 273.7 352 256C352 238.3 366.3 224 384 224L400 224L400 140.4L394.1 142.4C377.3 148 359.2 138.9 353.6 122.2C348 105.5 357.1 87.3 373.8 81.7L421.8 65.7C431.6 62.4 442.4 64 450.7 70C459 76 464 85.7 464 96zM240 384L240 512L256 512C273.7 512 288 526.3 288 544C288 561.7 273.7 576 256 576L160 576C142.3 576 128 561.7 128 544C128 526.3 142.3 512 160 512L176 512L176 428.4L170.1 430.4C153.3 436 135.2 426.9 129.6 410.2C124 393.5 133.1 375.3 149.8 369.7L197.8 353.7C207.6 350.4 218.3 352.1 226.6 358.1C234.9 364.1 240 373.7 240 384zM128 128C128 92.7 156.7 64 192 64L256 64C291.3 64 320 92.7 320 128L320 224C320 259.3 291.3 288 256 288L192 288C156.7 288 128 259.3 128 224L128 128zM256 128L192 128L192 224L256 224L256 128zM384 352L448 352C483.3 352 512 380.7 512 416L512 512C512 547.3 483.3 576 448 576L384 576C348.7 576 320 547.3 320 512L320 416C320 380.7 348.7 352 384 352zM384 416L384 512L448 512L448 416L384 416z"/>
+    <g class="logic-enter">
+      <g transform="translate(0, -17)">
+        <g class="logic-icon-anim">
+          <g transform="scale(0.03125)" fill="var(--logic-accent)">
+            <path d="M464 96L464 224L480 224C497.7 224 512 238.3 512 256C512 273.7 497.7 288 480 288L384 288C366.3 288 352 273.7 352 256C352 238.3 366.3 224 384 224L400 224L400 140.4L394.1 142.4C377.3 148 359.2 138.9 353.6 122.2C348 105.5 357.1 87.3 373.8 81.7L421.8 65.7C431.6 62.4 442.4 64 450.7 70C459 76 464 85.7 464 96zM240 384L240 512L256 512C273.7 512 288 526.3 288 544C288 561.7 273.7 576 256 576L160 576C142.3 576 128 561.7 128 544C128 526.3 142.3 512 160 512L176 512L176 428.4L170.1 430.4C153.3 436 135.2 426.9 129.6 410.2C124 393.5 133.1 375.3 149.8 369.7L197.8 353.7C207.6 350.4 218.3 352.1 226.6 358.1C234.9 364.1 240 373.7 240 384zM128 128C128 92.7 156.7 64 192 64L256 64C291.3 64 320 92.7 320 128L320 224C320 259.3 291.3 288 256 288L192 288C156.7 288 128 259.3 128 224L128 128zM256 128L192 128L192 224L256 224L256 128zM384 352L448 352C483.3 352 512 380.7 512 416L512 512C512 547.3 483.3 576 448 576L384 576C348.7 576 320 547.3 320 512L320 416C320 380.7 348.7 352 384 352zM384 416L384 512L448 512L448 416L384 416z"/>
+          </g>
+        </g>
       </g>
       <text x="28" y="0" class="text-logic">Logic by day</text>
     </g>
 
-    <!-- Bass Clause (Natural 26px breathing gap + Tilted Grooving Headphones) -->
-    <g transform="translate(172, 0)" class="slogan-group" cursor="default">
-      <!-- Bass Headphones Icon (20x20, tilted -10deg for musical groove) -->
-      <g transform="translate(0, -17) rotate(-10, 10, 10) scale(0.03125)" fill="var(--bass-accent)">
-        <path d="M160 288C160 199.6 231.6 128 320 128C408.4 128 480 199.6 480 288L480 325.5C470 322 459.2 320 448 320L432 320C405.5 320 384 341.5 384 368L384 496C384 522.5 405.5 544 432 544L448 544C501 544 544 501 544 448L544 288C544 164.3 443.7 64 320 64C196.3 64 96 164.3 96 288L96 448C96 501 139 544 192 544L208 544C234.5 544 256 522.5 256 496L256 368C256 341.5 234.5 320 208 320L192 320C180.8 320 170 321.9 160 325.5L160 288z"/>
+    <!-- Bass Clause (Natural 26px breathing gap + Grooving Headphones) -->
+    <g transform="translate(172, 0)">
+      <g class="bass-enter">
+        <g transform="translate(0, -17)">
+          <g class="bass-icon-anim">
+            <g transform="scale(0.03125)" fill="var(--bass-accent)">
+              <path d="M160 288C160 199.6 231.6 128 320 128C408.4 128 480 199.6 480 288L480 325.5C470 322 459.2 320 448 320L432 320C405.5 320 384 341.5 384 368L384 496C384 522.5 405.5 544 432 544L448 544C501 544 544 501 544 448L544 288C544 164.3 443.7 64 320 64C196.3 64 96 164.3 96 288L96 448C96 501 139 544 192 544L208 544C234.5 544 256 522.5 256 496L256 368C256 341.5 234.5 320 208 320L192 320C180.8 320 170 321.9 160 325.5L160 288z"/>
+            </g>
+          </g>
+        </g>
+        <text x="28" y="0" class="text-bass">bass by night</text>
       </g>
-      <text x="28" y="0" class="text-bass">bass by night</text>
     </g>
+  </g>
+
+  <!-- 3. KATT-01: Kinetic Logic x Bass Turntable with Gyroscopic Blinking Katt Core -->
+  <g class="deck-enter" aria-hidden="true">
+    <!-- Vinyl Platter Assembly centered at (608, 80) -->
+    <g transform="translate(608, 80)">
+      <!-- Layer 1: Sub-Bass Pressure Waves -->
+      <circle cx="0" cy="0" r="53" class="bass-wave wave-1" />
+      <circle cx="0" cy="0" r="53" class="bass-wave wave-2" />
+
+      <!-- Layer 2: Outer Logic Orbital Circuit Track (counter-clockwise) -->
+      <g class="logic-orbit-ring">
+        <circle cx="0" cy="0" r="61" stroke="var(--logic-accent)" stroke-width="1.2" stroke-dasharray="18 10 4 10" opacity="0.48" />
+        <!-- 4 precision cardinal ticks -->
+        <line x1="0" y1="-65" x2="0" y2="-58" stroke="var(--logic-accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+        <line x1="0" y1="58" x2="0" y2="65" stroke="var(--logic-accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+        <line x1="-65" y1="0" x2="-58" y2="0" stroke="var(--logic-accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+        <line x1="58" y1="0" x2="65" y2="0" stroke="var(--logic-accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+        <!-- Orbiting Logic & Bass Data Photons -->
+        <circle cx="-61" cy="0" r="3" fill="var(--logic-accent)" />
+        <circle cx="61" cy="0" r="2.6" fill="var(--bass-accent)" />
+      </g>
+
+      <!-- Layer 3: Main Vinyl Platter Disc (r=52) -->
+      <circle cx="0" cy="0" r="52" fill="var(--vinyl-body)" stroke="var(--vinyl-rim)" stroke-width="1.8" />
+
+      <!-- Subtle Anisotropic Studio Reflection Wedges -->
+      <g class="vinyl-glint">
+        <path d="M 0 0 L -32 -40 A 51 51 0 0 1 -6 -51 Z" fill="url(#vinyl-sheen-grad)" />
+        <path d="M 0 0 L 32 40 A 51 51 0 0 1 6 51 Z" fill="url(#vinyl-sheen-grad)" />
+      </g>
+
+      <!-- Spinning Vinyl Grooves + M3 Expressive 8-Lobe Scalloped Label -->
+      <g class="vinyl-spin">
+        <!-- Concentric micro-grooves -->
+        <circle cx="0" cy="0" r="46" stroke="var(--vinyl-groove)" stroke-width="1" />
+        <circle cx="0" cy="0" r="41" stroke="var(--vinyl-groove)" stroke-width="0.9" />
+        <circle cx="0" cy="0" r="36" stroke="var(--vinyl-groove)" stroke-width="1" />
+        <circle cx="0" cy="0" r="31" stroke="var(--vinyl-groove)" stroke-width="0.9" />
+
+        <!-- Offset spinning groove glint arcs (makes 33 1/3 RPM rotation unmistakable) -->
+        <circle cx="0" cy="0" r="44" stroke="var(--vinyl-highlight)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="22 116 14 125" />
+        <circle cx="0" cy="0" r="34" stroke="var(--bass-accent)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="16 90 10 98" opacity="0.72" />
+        <circle cx="0" cy="0" r="39" stroke="var(--logic-accent)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="12 110 18 106" opacity="0.68" />
+
+        <!-- Material 3 Expressive 8-Lobe Scalloped Starburst Label -->
+        <path d="M 25.10 0.00 C 25.10 0.80 24.73 1.65 24.22 2.39 C 23.72 3.12 22.81 3.79 22.07 4.39 C 21.33 4.99 20.39 5.46 19.77 6.00 C 19.16 6.54 18.64 6.99 18.39 7.62 C 18.13 8.24 18.17 8.93 18.22 9.74 C 18.28 10.55 18.61 11.55 18.71 12.50 C 18.81 13.45 18.97 14.57 18.81 15.44 C 18.65 16.31 18.31 17.19 17.75 17.75 C 17.19 18.31 16.31 18.65 15.44 18.81 C 14.57 18.97 13.45 18.81 12.50 18.71 C 11.55 18.61 10.55 18.28 9.74 18.22 C 8.93 18.17 8.24 18.13 7.62 18.39 C 6.99 18.64 6.54 19.16 6.00 19.77 C 5.46 20.39 4.99 21.33 4.39 22.07 C 3.79 22.81 3.12 23.72 2.39 24.22 C 1.65 24.73 0.80 25.10 0.00 25.10 C -0.80 25.10 -1.65 24.73 -2.39 24.22 C -3.12 23.72 -3.79 22.81 -4.39 22.07 C -4.99 21.33 -5.46 20.39 -6.00 19.77 C -6.54 19.16 -6.99 18.64 -7.62 18.39 C -8.24 18.13 -8.93 18.17 -9.74 18.22 C -10.55 18.28 -11.55 18.61 -12.50 18.71 C -13.45 18.81 -14.57 18.97 -15.44 18.81 C -16.31 18.65 -17.19 18.31 -17.75 17.75 C -18.31 17.19 -18.65 16.31 -18.81 15.44 C -18.97 14.57 -18.81 13.45 -18.71 12.50 C -18.61 11.55 -18.28 10.55 -18.22 9.74 C -18.17 8.93 -18.13 8.24 -18.39 7.62 C -18.64 6.99 -19.16 6.54 -19.77 6.00 C -20.39 5.46 -21.33 4.99 -22.07 4.39 C -22.81 3.79 -23.72 3.12 -24.22 2.39 C -24.73 1.65 -25.10 0.80 -25.10 0.00 C -25.10 -0.80 -24.73 -1.65 -24.22 -2.39 C -23.72 -3.12 -22.81 -3.79 -22.07 -4.39 C -21.33 -4.99 -20.39 -5.46 -19.77 -6.00 C -19.16 -6.54 -18.64 -6.99 -18.39 -7.62 C -18.13 -8.24 -18.17 -8.93 -18.22 -9.74 C -18.28 -10.55 -18.61 -11.55 -18.71 -12.50 C -18.81 -13.45 -18.97 -14.57 -18.81 -15.44 C -18.65 -16.31 -18.31 -17.19 -17.75 -17.75 C -17.19 -18.31 -16.31 -18.65 -15.44 -18.81 C -14.57 -18.97 -13.45 -18.81 -12.50 -18.71 C -11.55 -18.61 -10.55 -18.28 -9.74 -18.22 C -8.93 -18.17 -8.24 -18.13 -7.62 -18.39 C -6.99 -18.64 -6.54 -19.16 -6.00 -19.77 C -5.46 -20.39 -4.99 -21.33 -4.39 -22.07 C -3.79 -22.81 -3.12 -23.72 -2.39 -24.22 C -1.65 -24.73 -0.80 -25.10 0.00 -25.10 C 0.80 -25.10 1.65 -24.73 2.39 -24.22 C 3.12 -23.72 3.79 -22.81 4.39 -22.07 C 4.99 -21.33 5.46 -20.39 6.00 -19.77 C 6.54 -19.16 6.99 -18.64 7.62 -18.39 C 8.24 -18.13 8.93 -18.17 9.74 -18.22 C 10.55 -18.28 11.55 -18.61 12.50 -18.71 C 13.45 -18.81 14.57 -18.97 15.44 -18.81 C 16.31 -18.65 17.19 -18.31 17.75 -17.75 C 18.31 -17.19 18.65 -16.31 18.81 -15.44 C 18.97 -14.57 18.81 -13.45 18.71 -12.50 C 18.61 -11.55 18.28 -10.55 18.22 -9.74 C 18.17 -8.93 18.13 -8.24 18.39 -7.62 C 18.64 -6.99 19.16 -6.54 19.77 -6.00 C 20.39 -5.46 21.33 -4.99 22.07 -4.39 C 22.81 -3.79 23.72 -3.12 24.22 -2.39 C 24.73 -1.65 25.10 -0.80 25.10 0.00 Z" fill="url(#katt-label-grad)" />
+      </g>
+
+      <!-- Layer 4: Floating Gyroscopic Core + Blinking Heterochromia Katt Emblem -->
+      <circle cx="0" cy="0" r="16.2" fill="var(--vinyl-core)" stroke="var(--vinyl-highlight)" stroke-width="1" />
+      <g class="katt-nod">
+        <!-- Geometric Cat Head Silhouette -->
+        <path d="M -8.4 -10.2 C -9.2 -10.4 -10.4 -4.8 -10.5 0.6 C -10.6 6.2 -5.8 9.2 0 9.2 C 5.8 9.2 10.6 6.2 10.5 0.6 C 10.4 -4.8 9.2 -10.4 8.4 -10.2 C 6.8 -9.6 4.5 -6.2 3.1 -5.2 C 1.1 -5.8 -1.1 -5.8 -3.1 -5.2 C -4.5 -6.2 -6.8 -9.6 -8.4 -10.2 Z" fill="var(--cat-fill)" />
+        <!-- Inner Ear Accents (Logic Left, Bass Right) -->
+        <path d="M -7.6 -7.8 L -8.6 -3.8 L -5.0 -5.2 Z" fill="var(--eye-logic)" opacity="0.55" />
+        <path d="M 7.6 -7.8 L 8.6 -3.8 L 5.0 -5.2 Z" fill="var(--eye-bass)" opacity="0.55" />
+        <!-- Blinking Heterochromia Eyes (Left = Logic Blue, Right = Bass Magenta) -->
+        <g class="katt-eyes">
+          <ellipse cx="-4.0" cy="0.6" rx="2.2" ry="2.6" fill="var(--eye-logic)" />
+          <ellipse cx="4.0" cy="0.6" rx="2.2" ry="2.6" fill="var(--eye-bass)" />
+          <circle cx="-3.4" cy="-0.4" r="0.7" fill="#FFFFFF" />
+          <circle cx="4.6" cy="-0.4" r="0.7" fill="#FFFFFF" />
+        </g>
+        <!-- Tiny Geometric Nose -->
+        <path d="M -1.3 3.7 L 1.3 3.7 L 0 5.0 Z" fill="var(--vinyl-core)" opacity="0.75" />
+      </g>
+    </g>
+
+    <!-- Layer 5: Precision Articulated Tonearm (Pivot at 694, 30 -> Stylus on groove at 653, 104) -->
+    <g transform="translate(694, 30)">
+      <!-- Stationary Gimbal Housing -->
+      <circle cx="0" cy="0" r="11.5" fill="var(--vinyl-body)" stroke="var(--vinyl-rim)" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="6.5" fill="none" stroke="var(--arm-metal)" stroke-width="1.2" opacity="0.7" />
+
+      <!-- Micro-tracking Rotating Arm -->
+      <g class="tonearm-pivot">
+        <!-- Counterweight tail -->
+        <line x1="0" y1="0" x2="5" y2="-11" stroke="var(--arm-metal)" stroke-width="3.2" stroke-linecap="round" />
+        <rect x="2.2" y="-15.5" width="7.5" height="5.5" rx="2" transform="rotate(24, 5, -12)" fill="var(--arm-head)" />
+        <!-- S-bent precision arm shaft -->
+        <path d="M 0 0 L -13 48 Q -16 58 -25 65 L -41 74" stroke="var(--arm-metal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <!-- Angled Headshell Cartridge with locked glowing stylus LED -->
+        <g transform="translate(-41, 74) rotate(-32)">
+          <rect x="-8" y="-3.5" width="14" height="7" rx="2.4" fill="var(--arm-head)" stroke="var(--vinyl-rim)" stroke-width="0.8" />
+          <g transform="translate(-5.5, 0)">
+            <circle cx="0" cy="0" r="2.2" fill="var(--bass-accent)" class="stylus-glow" />
+          </g>
+        </g>
+        <!-- Center pivot screw -->
+        <circle cx="0" cy="0" r="3" fill="var(--md-sys-color-primary)" />
+      </g>
+    </g>
+
+    <!-- Floating Signal Motes rising from stylus contact point (648, 107) -->
+    <g transform="translate(648, 107)">
+      <path d="M 0 -3 L 2.2 0 L 0 3 L -2.2 0 Z" fill="var(--logic-accent)" class="spark-a" />
+      <circle cx="3" cy="-2" r="1.8" fill="var(--bass-accent)" class="spark-b" />
+    </g>
+
+    <!-- Layer 6: Teenage Engineering-Inspired Minimal Pitch Fader & Live Beat LED -->
+    <g transform="translate(740, 30)">
+      <!-- Live 128 BPM Pulse LED -->
+      <circle cx="0" cy="0" r="3" fill="var(--bass-accent)" class="deck-led" />
+      <!-- Precision Fader Rail & Ticks -->
+      <line x1="0" y1="18" x2="0" y2="88" stroke="var(--fader-track)" stroke-width="4" stroke-linecap="round" />
+      <line x1="-8" y1="26" x2="-4.5" y2="26" stroke="var(--fader-track)" stroke-width="1.2" stroke-linecap="round" />
+      <line x1="-9" y1="53" x2="-4.5" y2="53" stroke="var(--md-sys-color-primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+      <line x1="-8" y1="80" x2="-4.5" y2="80" stroke="var(--fader-track)" stroke-width="1.2" stroke-linecap="round" />
+      <!-- Gliding M3 Pill Fader Cap -->
+      <g transform="translate(0, 53)">
+        <g class="fader-thumb-anim">
+          <rect x="-7.5" y="-5" width="15" height="10" rx="4" fill="var(--fader-thumb)" />
+          <line x1="-4" y1="0" x2="4" y2="0" stroke="var(--vinyl-core)" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Crisp Hardware Deck Stamp (clean clearance from orbital ring) -->
+    <text x="756" y="153" class="deck-stamp">KATT·01 // 33⅓ RPM</text>
   </g>
 </svg>

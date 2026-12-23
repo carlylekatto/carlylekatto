@@ -7,6 +7,8 @@
       <br /><br />
       <img src="./components/tech-stack/tech-stack.svg" width="100%" alt="Tech Stack" />
       <br /><br />
+      <img src="./components/languages/languages.svg" width="100%" alt="Top Languages and Tech Metrics" />
+      <br /><br />
       <img src="./components/stats/stats.svg" width="100%" alt="GitHub Stats" />
       <br /><br />
       <img src="./components/activity-graph/activity-graph.svg" width="100%" alt="Activity Rhythm" />

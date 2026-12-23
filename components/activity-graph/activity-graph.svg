@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="100%" height="280" fill="none">
   <defs>
+    <!-- Soft M3 Area Fill Gradient beneath the spline -->
+    <linearGradient id="area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--graph-line)" stop-opacity="0.22" />
+      <stop offset="85%" stop-color="var(--graph-line)" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="var(--graph-line)" stop-opacity="0" />
+    </linearGradient>
+
     <style>
       :root {
         /* Light Theme */
@@ -74,33 +81,105 @@
         stroke-width: 1px;
       }
 
-      /* Curve and Points */
+      /* ==================== MOTION: LINE DRAW + PEAK RADAR ==================== */
+      @keyframes drawCurve {
+        from { stroke-dashoffset: 1; }
+        to   { stroke-dashoffset: 0; }
+      }
+
+      @keyframes areaReveal {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+
+      @keyframes dotReveal {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+
+      @keyframes peakRipple {
+        0%   { transform: scale(1);   opacity: 0.65; }
+        80%  { transform: scale(3.1); opacity: 0; }
+        100% { transform: scale(3.1); opacity: 0; }
+      }
+
+      @keyframes liveBreath {
+        0%, 100% { transform: scale(1);    opacity: 0.22; }
+        50%      { transform: scale(1.75); opacity: 0.55; }
+      }
+
+      .activity-area {
+        fill: url(#area-grad);
+        opacity: 0;
+        animation: areaReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
+      }
+
       .activity-curve {
         stroke: var(--graph-line);
         stroke-width: 3.2px;
         stroke-linecap: round;
         stroke-linejoin: round;
         fill: none;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: drawCurve 1350ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
       }
 
       .data-dot {
         fill: var(--graph-point);
         stroke: var(--graph-point-stroke);
         stroke-width: 1.5px;
-        cursor: pointer;
-        transition: r 0.2s ease;
-      }
-
-      .data-dot:hover {
-        r: 5.5px;
+        opacity: 0;
+        animation: dotReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .data-dot-peak {
         fill: var(--graph-point);
         stroke: var(--graph-point-stroke);
         stroke-width: 2px;
-        cursor: pointer;
         filter: drop-shadow(0 0 4px var(--graph-line));
+        opacity: 0;
+        animation: dotReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .peak-ripple {
+        fill: none;
+        stroke: var(--graph-line);
+        stroke-width: 1.8px;
+        transform-origin: 0px 0px;
+        opacity: 0;
+      }
+
+      .peak-ripple-1 {
+        animation: peakRipple 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s infinite;
+      }
+
+      .peak-ripple-2 {
+        animation: peakRipple 2.6s cubic-bezier(0.22, 1, 0.36, 1) 2.6s infinite;
+      }
+
+      .live-halo {
+        fill: var(--graph-line);
+        transform-origin: 0px 0px;
+        animation: liveBreath 2.4s cubic-bezier(0.45, 0, 0.55, 1) 1.5s infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .activity-area,
+        .activity-curve,
+        .data-dot,
+        .data-dot-peak,
+        .peak-ripple,
+        .live-halo {
+          animation: none !important;
+          transform: none !important;
+        }
+        .activity-curve { stroke-dashoffset: 0 !important; }
+        .activity-area,
+        .data-dot,
+        .data-dot-peak { opacity: 1 !important; }
+        .peak-ripple { opacity: 0 !important; }
+        .live-halo { opacity: 0.25 !important; }
       }
     </style>
   </defs>
@@ -210,42 +289,56 @@
   </g>
   <text x="421.5" y="265" class="axis-title">Days</text>
 
-  <!-- ==================== CURVE AND DATA POINTS ==================== -->
+  <!-- ==================== AREA, CURVE AND DATA POINTS ==================== -->
+  <!-- Soft Area Fill -->
+  <path d="M 65.0 206.2 C 72.7 206.2, 80.3 109.6, 88.0 109.6 C 95.7 109.6, 103.3 172.6, 111.0 187.8 C 118.7 203.0, 126.3 220.0, 134.0 220.0 L 157.0 220.0 L 180.0 220.0 L 203.0 220.0 L 226.0 220.0 L 249.0 220.0 L 272.0 220.0 C 279.7 220.0, 287.3 215.4, 295.0 215.4 C 302.7 215.4, 310.3 220.0, 318.0 220.0 C 325.7 220.0, 333.3 190.5, 341.0 187.8 C 348.7 185.1, 356.3 183.2, 364.0 183.2 C 371.7 183.2, 379.3 220.0, 387.0 220.0 L 410.0 220.0 C 417.7 220.0, 425.3 187.8, 433.0 187.8 C 440.7 187.8, 448.3 192.4, 456.0 192.4 C 463.7 192.4, 471.3 187.8, 479.0 187.8 C 486.7 187.8, 494.3 212.8, 502.0 215.4 C 509.7 218.0, 517.3 220.0, 525.0 220.0 C 532.7 220.0, 540.3 210.8, 548.0 210.8 C 555.7 210.8, 563.3 213.9, 571.0 215.4 C 578.7 216.9, 586.3 220.0, 594.0 220.0 C 601.7 220.0, 609.3 206.2, 617.0 206.2 C 624.7 206.2, 632.3 220.0, 640.0 220.0 L 663.0 220.0 C 670.7 220.0, 678.3 210.8, 686.0 210.8 C 693.7 210.8, 701.3 215.4, 709.0 215.4 L 732.0 215.4 C 739.7 215.4, 747.3 220.0, 755.0 220.0 L 755.0 220.0 L 65.0 220.0 Z" class="activity-area" />
+
   <!-- Spline Curve -->
-  <path d="M 65.0 206.2 C 72.7 206.2, 80.3 109.6, 88.0 109.6 C 95.7 109.6, 103.3 172.6, 111.0 187.8 C 118.7 203.0, 126.3 220.0, 134.0 220.0 L 157.0 220.0 L 180.0 220.0 L 203.0 220.0 L 226.0 220.0 L 249.0 220.0 L 272.0 220.0 C 279.7 220.0, 287.3 215.4, 295.0 215.4 C 302.7 215.4, 310.3 220.0, 318.0 220.0 C 325.7 220.0, 333.3 190.5, 341.0 187.8 C 348.7 185.1, 356.3 183.2, 364.0 183.2 C 371.7 183.2, 379.3 220.0, 387.0 220.0 L 410.0 220.0 C 417.7 220.0, 425.3 187.8, 433.0 187.8 C 440.7 187.8, 448.3 192.4, 456.0 192.4 C 463.7 192.4, 471.3 187.8, 479.0 187.8 C 486.7 187.8, 494.3 212.8, 502.0 215.4 C 509.7 218.0, 517.3 220.0, 525.0 220.0 C 532.7 220.0, 540.3 210.8, 548.0 210.8 C 555.7 210.8, 563.3 213.9, 571.0 215.4 C 578.7 216.9, 586.3 220.0, 594.0 220.0 C 601.7 220.0, 609.3 206.2, 617.0 206.2 C 624.7 206.2, 632.3 220.0, 640.0 220.0 L 663.0 220.0 C 670.7 220.0, 678.3 210.8, 686.0 210.8 C 693.7 210.8, 701.3 215.4, 709.0 215.4 L 732.0 215.4 C 739.7 215.4, 747.3 220.0, 755.0 220.0" class="activity-curve" />
+  <path d="M 65.0 206.2 C 72.7 206.2, 80.3 109.6, 88.0 109.6 C 95.7 109.6, 103.3 172.6, 111.0 187.8 C 118.7 203.0, 126.3 220.0, 134.0 220.0 L 157.0 220.0 L 180.0 220.0 L 203.0 220.0 L 226.0 220.0 L 249.0 220.0 L 272.0 220.0 C 279.7 220.0, 287.3 215.4, 295.0 215.4 C 302.7 215.4, 310.3 220.0, 318.0 220.0 C 325.7 220.0, 333.3 190.5, 341.0 187.8 C 348.7 185.1, 356.3 183.2, 364.0 183.2 C 371.7 183.2, 379.3 220.0, 387.0 220.0 L 410.0 220.0 C 417.7 220.0, 425.3 187.8, 433.0 187.8 C 440.7 187.8, 448.3 192.4, 456.0 192.4 C 463.7 192.4, 471.3 187.8, 479.0 187.8 C 486.7 187.8, 494.3 212.8, 502.0 215.4 C 509.7 218.0, 517.3 220.0, 525.0 220.0 C 532.7 220.0, 540.3 210.8, 548.0 210.8 C 555.7 210.8, 563.3 213.9, 571.0 215.4 C 578.7 216.9, 586.3 220.0, 594.0 220.0 C 601.7 220.0, 609.3 206.2, 617.0 206.2 C 624.7 206.2, 632.3 220.0, 640.0 220.0 L 663.0 220.0 C 670.7 220.0, 678.3 210.8, 686.0 210.8 C 693.7 210.8, 701.3 215.4, 709.0 215.4 L 732.0 215.4 C 739.7 215.4, 747.3 220.0, 755.0 220.0" pathLength="1" class="activity-curve" />
+
+  <!-- Peak Radar Ripple & Latest-Day Live Halo -->
+  <g id="graph-accents">
+    <g transform="translate(88.0, 109.6)" aria-hidden="true">
+      <circle cx="0" cy="0" r="5" class="peak-ripple peak-ripple-1" />
+      <circle cx="0" cy="0" r="5" class="peak-ripple peak-ripple-2" />
+    </g>
+    <g transform="translate(755.0, 220.0)" aria-hidden="true">
+      <circle cx="0" cy="0" r="5.5" class="live-halo" />
+    </g>
+  </g>
 
   <!-- All 31 Data Points -->
   <g id="data-points">
-    <circle cx="65.0" cy="206.2" r="3.5" class="data-dot"><title>2026-11-23: 3 contributions</title></circle>
-    <circle cx="88.0" cy="109.6" r="5.0" class="data-dot-peak"><title>2026-11-24: 24 contributions</title></circle>
-    <circle cx="111.0" cy="187.8" r="3.5" class="data-dot"><title>2026-11-25: 7 contributions</title></circle>
-    <circle cx="134.0" cy="220.0" r="3.5" class="data-dot"><title>2026-11-26: 0 contributions</title></circle>
-    <circle cx="157.0" cy="220.0" r="3.5" class="data-dot"><title>2026-11-27: 0 contributions</title></circle>
-    <circle cx="180.0" cy="220.0" r="3.5" class="data-dot"><title>2026-11-28: 0 contributions</title></circle>
-    <circle cx="203.0" cy="220.0" r="3.5" class="data-dot"><title>2026-11-29: 0 contributions</title></circle>
-    <circle cx="226.0" cy="220.0" r="3.5" class="data-dot"><title>2026-11-30: 0 contributions</title></circle>
-    <circle cx="249.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-01: 0 contributions</title></circle>
-    <circle cx="272.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-02: 0 contributions</title></circle>
-    <circle cx="295.0" cy="215.4" r="3.5" class="data-dot"><title>2026-12-03: 1 contributions</title></circle>
-    <circle cx="318.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-04: 0 contributions</title></circle>
-    <circle cx="341.0" cy="187.8" r="3.5" class="data-dot"><title>2026-12-05: 7 contributions</title></circle>
-    <circle cx="364.0" cy="183.2" r="3.5" class="data-dot"><title>2026-12-06: 8 contributions</title></circle>
-    <circle cx="387.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-07: 0 contributions</title></circle>
-    <circle cx="410.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-08: 0 contributions</title></circle>
-    <circle cx="433.0" cy="187.8" r="3.5" class="data-dot"><title>2026-12-09: 7 contributions</title></circle>
-    <circle cx="456.0" cy="192.4" r="3.5" class="data-dot"><title>2026-12-10: 6 contributions</title></circle>
-    <circle cx="479.0" cy="187.8" r="3.5" class="data-dot"><title>2026-12-11: 7 contributions</title></circle>
-    <circle cx="502.0" cy="215.4" r="3.5" class="data-dot"><title>2026-12-12: 1 contributions</title></circle>
-    <circle cx="525.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-13: 0 contributions</title></circle>
-    <circle cx="548.0" cy="210.8" r="3.5" class="data-dot"><title>2026-12-14: 2 contributions</title></circle>
-    <circle cx="571.0" cy="215.4" r="3.5" class="data-dot"><title>2026-12-15: 1 contributions</title></circle>
-    <circle cx="594.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-16: 0 contributions</title></circle>
-    <circle cx="617.0" cy="206.2" r="3.5" class="data-dot"><title>2026-12-17: 3 contributions</title></circle>
-    <circle cx="640.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-18: 0 contributions</title></circle>
-    <circle cx="663.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-19: 0 contributions</title></circle>
-    <circle cx="686.0" cy="210.8" r="3.5" class="data-dot"><title>2026-12-20: 2 contributions</title></circle>
-    <circle cx="709.0" cy="215.4" r="3.5" class="data-dot"><title>2026-12-21: 1 contributions</title></circle>
-    <circle cx="732.0" cy="215.4" r="3.5" class="data-dot"><title>2026-12-22: 1 contributions</title></circle>
-    <circle cx="755.0" cy="220.0" r="3.5" class="data-dot"><title>2026-12-23: 0 contributions</title></circle>
+    <circle cx="65.0" cy="206.2" r="3.5" class="data-dot" style="animation-delay: 180ms;"><title>2026-11-23: 3 contributions</title></circle>
+    <circle cx="88.0" cy="109.6" r="5.0" class="data-dot-peak" style="animation-delay: 214ms;"><title>2026-11-24: 24 contributions</title></circle>
+    <circle cx="111.0" cy="187.8" r="3.5" class="data-dot" style="animation-delay: 248ms;"><title>2026-11-25: 7 contributions</title></circle>
+    <circle cx="134.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 282ms;"><title>2026-11-26: 0 contributions</title></circle>
+    <circle cx="157.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 316ms;"><title>2026-11-27: 0 contributions</title></circle>
+    <circle cx="180.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 350ms;"><title>2026-11-28: 0 contributions</title></circle>
+    <circle cx="203.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 384ms;"><title>2026-11-29: 0 contributions</title></circle>
+    <circle cx="226.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 418ms;"><title>2026-11-30: 0 contributions</title></circle>
+    <circle cx="249.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 452ms;"><title>2026-12-01: 0 contributions</title></circle>
+    <circle cx="272.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 486ms;"><title>2026-12-02: 0 contributions</title></circle>
+    <circle cx="295.0" cy="215.4" r="3.5" class="data-dot" style="animation-delay: 520ms;"><title>2026-12-03: 1 contributions</title></circle>
+    <circle cx="318.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 554ms;"><title>2026-12-04: 0 contributions</title></circle>
+    <circle cx="341.0" cy="187.8" r="3.5" class="data-dot" style="animation-delay: 588ms;"><title>2026-12-05: 7 contributions</title></circle>
+    <circle cx="364.0" cy="183.2" r="3.5" class="data-dot" style="animation-delay: 622ms;"><title>2026-12-06: 8 contributions</title></circle>
+    <circle cx="387.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 656ms;"><title>2026-12-07: 0 contributions</title></circle>
+    <circle cx="410.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 690ms;"><title>2026-12-08: 0 contributions</title></circle>
+    <circle cx="433.0" cy="187.8" r="3.5" class="data-dot" style="animation-delay: 724ms;"><title>2026-12-09: 7 contributions</title></circle>
+    <circle cx="456.0" cy="192.4" r="3.5" class="data-dot" style="animation-delay: 758ms;"><title>2026-12-10: 6 contributions</title></circle>
+    <circle cx="479.0" cy="187.8" r="3.5" class="data-dot" style="animation-delay: 792ms;"><title>2026-12-11: 7 contributions</title></circle>
+    <circle cx="502.0" cy="215.4" r="3.5" class="data-dot" style="animation-delay: 826ms;"><title>2026-12-12: 1 contributions</title></circle>
+    <circle cx="525.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 860ms;"><title>2026-12-13: 0 contributions</title></circle>
+    <circle cx="548.0" cy="210.8" r="3.5" class="data-dot" style="animation-delay: 894ms;"><title>2026-12-14: 2 contributions</title></circle>
+    <circle cx="571.0" cy="215.4" r="3.5" class="data-dot" style="animation-delay: 928ms;"><title>2026-12-15: 1 contributions</title></circle>
+    <circle cx="594.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 962ms;"><title>2026-12-16: 0 contributions</title></circle>
+    <circle cx="617.0" cy="206.2" r="3.5" class="data-dot" style="animation-delay: 996ms;"><title>2026-12-17: 3 contributions</title></circle>
+    <circle cx="640.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 1030ms;"><title>2026-12-18: 0 contributions</title></circle>
+    <circle cx="663.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 1064ms;"><title>2026-12-19: 0 contributions</title></circle>
+    <circle cx="686.0" cy="210.8" r="3.5" class="data-dot" style="animation-delay: 1098ms;"><title>2026-12-20: 2 contributions</title></circle>
+    <circle cx="709.0" cy="215.4" r="3.5" class="data-dot" style="animation-delay: 1132ms;"><title>2026-12-21: 1 contributions</title></circle>
+    <circle cx="732.0" cy="215.4" r="3.5" class="data-dot" style="animation-delay: 1166ms;"><title>2026-12-22: 1 contributions</title></circle>
+    <circle cx="755.0" cy="220.0" r="3.5" class="data-dot" style="animation-delay: 1200ms;"><title>2026-12-23: 0 contributions</title></circle>
   </g>
 </svg>
