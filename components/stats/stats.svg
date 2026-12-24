@@ -394,7 +394,7 @@
 
       <!-- Subtext below Circle -->
       <text x="400" y="142" class="stat-title-center">Current Streak</text>
-      <text x="400" y="165" class="stat-date" id="stat-current-date">Dec 20 – Dec 23 · ⚡ Spark</text>
+      <text x="400" y="165" class="stat-date" id="stat-current-date">Dec 20 – Dec 24 · ⚡ Spark</text>
     </g>
   </g>
 

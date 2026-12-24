@@ -27,7 +27,7 @@
         --lang-1: #C79100;
         --lang-2: #6750A4;
         --lang-3: #00796B;
-        --lang-4: #C2185B;
+        --lang-4: #2E7D32;
         --lang-5: #5C5F66;
       }
 
@@ -46,7 +46,7 @@
           --lang-1: #FACC15;
           --lang-2: #C084FC;
           --lang-3: #2DD4BF;
-          --lang-4: #FF5C8D;
+          --lang-4: #4ADE80;
           --lang-5: #A1A1AA;
         }
       }
@@ -220,12 +220,12 @@
   <g clip-path="url(#stack-bar-clip)">
     <rect x="36.0" y="66.0" width="728.0" height="12.0" class="meter-track" />
     <g class="stack-bar-grow">
-      <rect x="36.0" y="66.0" width="296.3" height="12.0" fill="var(--lang-0)" />
-      <rect x="334.3" y="66.0" width="166.5" height="12.0" fill="var(--lang-1)" />
-      <rect x="502.8" y="66.0" width="102.7" height="12.0" fill="var(--lang-2)" />
-      <rect x="607.4" y="66.0" width="59.4" height="12.0" fill="var(--lang-3)" />
-      <rect x="668.9" y="66.0" width="29.2" height="12.0" fill="var(--lang-4)" />
-      <rect x="700.0" y="66.0" width="64.0" height="12.0" fill="var(--lang-5)" />
+      <rect x="36.0" y="66.0" width="285.9" height="12.0" fill="var(--lang-0)" />
+      <rect x="323.9" y="66.0" width="160.7" height="12.0" fill="var(--lang-1)" />
+      <rect x="486.6" y="66.0" width="99.1" height="12.0" fill="var(--lang-2)" />
+      <rect x="587.6" y="66.0" width="57.3" height="12.0" fill="var(--lang-3)" />
+      <rect x="647.0" y="66.0" width="48.1" height="12.0" fill="var(--lang-4)" />
+      <rect x="697.1" y="66.0" width="66.9" height="12.0" fill="var(--lang-5)" />
     </g>
     <rect x="0" y="66.0" width="160" height="12.0" class="bar-sheen-rect" aria-hidden="true" />
   </g>
@@ -238,11 +238,11 @@
         <circle cx="5" cy="-4" r="4.5" fill="var(--lang-0)" />
         <text x="18" y="0" class="lang-name">TypeScript</text>
         <text x="288.0" y="0" class="lang-bytes">220 KB</text>
-        <text x="344.0" y="0" class="lang-pct">41.3%</text>
+        <text x="344.0" y="0" class="lang-pct">39.8%</text>
         <!-- Slim M3 Meter Track & Fill -->
         <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
         <g transform="translate(0, 9)">
-          <rect x="0" y="0" width="141.9" height="5" rx="2.5" fill="var(--lang-0)" class="meter-fill" style="animation-delay: 220ms;" />
+          <rect x="0" y="0" width="137.0" height="5" rx="2.5" fill="var(--lang-0)" class="meter-fill" style="animation-delay: 220ms;" />
         </g>
       </g>
     </g>
@@ -252,11 +252,11 @@
         <circle cx="5" cy="-4" r="4.5" fill="var(--lang-1)" />
         <text x="18" y="0" class="lang-name">JavaScript</text>
         <text x="288.0" y="0" class="lang-bytes">123 KB</text>
-        <text x="344.0" y="0" class="lang-pct">23.2%</text>
+        <text x="344.0" y="0" class="lang-pct">22.4%</text>
         <!-- Slim M3 Meter Track & Fill -->
         <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
         <g transform="translate(0, 9)">
-          <rect x="0" y="0" width="79.8" height="5" rx="2.5" fill="var(--lang-1)" class="meter-fill" style="animation-delay: 285ms;" />
+          <rect x="0" y="0" width="77.0" height="5" rx="2.5" fill="var(--lang-1)" class="meter-fill" style="animation-delay: 285ms;" />
         </g>
       </g>
     </g>
@@ -266,11 +266,11 @@
         <circle cx="5" cy="-4" r="4.5" fill="var(--lang-2)" />
         <text x="18" y="0" class="lang-name">CSS</text>
         <text x="288.0" y="0" class="lang-bytes">76 KB</text>
-        <text x="344.0" y="0" class="lang-pct">14.3%</text>
+        <text x="344.0" y="0" class="lang-pct">13.8%</text>
         <!-- Slim M3 Meter Track & Fill -->
         <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
         <g transform="translate(0, 9)">
-          <rect x="0" y="0" width="49.2" height="5" rx="2.5" fill="var(--lang-2)" class="meter-fill" style="animation-delay: 350ms;" />
+          <rect x="0" y="0" width="47.5" height="5" rx="2.5" fill="var(--lang-2)" class="meter-fill" style="animation-delay: 350ms;" />
         </g>
       </g>
     </g>
@@ -280,11 +280,11 @@
         <circle cx="5" cy="-4" r="4.5" fill="var(--lang-3)" />
         <text x="18" y="0" class="lang-name">AutoHotkey</text>
         <text x="288.0" y="0" class="lang-bytes">44 KB</text>
-        <text x="344.0" y="0" class="lang-pct">8.3%</text>
+        <text x="344.0" y="0" class="lang-pct">8.0%</text>
         <!-- Slim M3 Meter Track & Fill -->
         <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
         <g transform="translate(0, 9)">
-          <rect x="0" y="0" width="28.5" height="5" rx="2.5" fill="var(--lang-3)" class="meter-fill" style="animation-delay: 415ms;" />
+          <rect x="0" y="0" width="27.5" height="5" rx="2.5" fill="var(--lang-3)" class="meter-fill" style="animation-delay: 415ms;" />
         </g>
       </g>
     </g>
@@ -292,13 +292,13 @@
       <g class="lang-item" style="animation-delay: 360ms;">
         
         <circle cx="5" cy="-4" r="4.5" fill="var(--lang-4)" />
-        <text x="18" y="0" class="lang-name">Astro</text>
-        <text x="288.0" y="0" class="lang-bytes">22 KB</text>
-        <text x="344.0" y="0" class="lang-pct">4.1%</text>
+        <text x="18" y="0" class="lang-name">Python</text>
+        <text x="288.0" y="0" class="lang-bytes">37 KB</text>
+        <text x="344.0" y="0" class="lang-pct">6.7%</text>
         <!-- Slim M3 Meter Track & Fill -->
         <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
         <g transform="translate(0, 9)">
-          <rect x="0" y="0" width="14.0" height="5" rx="2.5" fill="var(--lang-4)" class="meter-fill" style="animation-delay: 480ms;" />
+          <rect x="0" y="0" width="23.0" height="5" rx="2.5" fill="var(--lang-4)" class="meter-fill" style="animation-delay: 480ms;" />
         </g>
       </g>
     </g>
@@ -307,12 +307,12 @@
         
         <circle cx="5" cy="-4" r="4.5" fill="var(--lang-5)" />
         <text x="18" y="0" class="lang-name">Other</text>
-        <text x="288.0" y="0" class="lang-bytes">47 KB</text>
-        <text x="344.0" y="0" class="lang-pct">8.9%</text>
+        <text x="288.0" y="0" class="lang-bytes">51 KB</text>
+        <text x="344.0" y="0" class="lang-pct">9.3%</text>
         <!-- Slim M3 Meter Track & Fill -->
         <rect x="0" y="9" width="344.0" height="5" rx="2.5" class="meter-track" />
         <g transform="translate(0, 9)">
-          <rect x="0" y="0" width="30.7" height="5" rx="2.5" fill="var(--lang-5)" class="meter-fill" style="animation-delay: 545ms;" />
+          <rect x="0" y="0" width="32.1" height="5" rx="2.5" fill="var(--lang-5)" class="meter-fill" style="animation-delay: 545ms;" />
         </g>
       </g>
     </g>
