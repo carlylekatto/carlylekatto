@@ -43,6 +43,12 @@
         --arm-head: #2B2433;
         --fader-track: rgba(103, 80, 164, 0.22);
         --fader-thumb: #6750A4;
+        /* Katt wordmark and chromatic echo tokens - Light Theme */
+        --katt-fill-top: #7D62C6;
+        --katt-fill-mid: #6750A4;
+        --katt-fill-bot: #4D378A;
+        --katt-echo-logic: #2563EB;
+        --katt-echo-bass: #DB2777;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -72,6 +78,13 @@
           --arm-head: #E6E0E9;
           --fader-track: rgba(208, 188, 255, 0.20);
           --fader-thumb: #D0BCFF;
+
+          /* Katt wordmark and chromatic echo tokens - Dark Theme */
+          --katt-fill-top: #EFE6FF;
+          --katt-fill-mid: #D0BCFF;
+          --katt-fill-bot: #A98EEA;
+          --katt-echo-logic: #60A5FA;
+          --katt-echo-bass: #FF5C93;
         }
       }
 
@@ -81,22 +94,26 @@
         stroke: none;
       }
 
-      /* 1. Name: Molle Font Spec (72px) */
-      .molle-regular-italic {
+      /* 1. Name: Molle Font Spec (72px) — Chromatic Bass Echo Wordmark */
+      .molle-word {
         font-family: 'Molle', cursive, sans-serif;
         font-style: italic;
         font-weight: 400;
         font-size: 72px;
-        fill: var(--md-sys-color-primary);
       }
 
-      .molle-sheen {
-        font-family: 'Molle', cursive, sans-serif;
-        font-style: italic;
-        font-weight: 400;
-        font-size: 72px;
-        fill: url(#katt-sheen-grad);
-        opacity: 0.9;
+      .molle-hero {
+        fill: url(#katt-word-fill);
+      }
+
+      .molle-echo-l {
+        fill: var(--katt-echo-logic);
+        opacity: 0;
+      }
+
+      .molle-echo-b {
+        fill: var(--katt-echo-bass);
+        opacity: 0;
       }
 
       /* 2. Slogan Typography and Flow */
@@ -126,6 +143,62 @@
           opacity: 1;
           transform: translateY(0);
         }
+      }
+
+      /* Style 1: Velocity skew-in entrance for Katt */
+      @keyframes kattHeroEnter {
+        0%   { opacity: 0; transform: translateX(-22px) skewX(-14deg) scale(0.94); }
+        65%  { opacity: 1; transform: translateX(3px) skewX(3deg) scale(1.02); }
+        100% { opacity: 1; transform: translateX(0px) skewX(0deg) scale(1); }
+      }
+
+      /* Crisp EDM bass-drop scale kick (3.0s cycle, calm rest for ~78%) */
+      @keyframes kattHeroBeat {
+        0%, 100% { transform: scale(1); }
+        6%       { transform: scale(1.045); }
+        14%      { transform: scale(0.99); }
+        22%      { transform: scale(1); }
+      }
+
+      /* Logic Blue chromatic echo split (top-left) */
+      @keyframes kattEchoLogic {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0; }
+        5%       { transform: translate(-7px, -2px); opacity: 0.74; }
+        16%      { transform: translate(-2px, -0.5px); opacity: 0.28; }
+        26%      { transform: translate(0px, 0px); opacity: 0; }
+      }
+
+      /* Bass Magenta chromatic echo split (bottom-right) */
+      @keyframes kattEchoBass {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0; }
+        6%       { transform: translate(7px, 2.5px); opacity: 0.74; }
+        17%      { transform: translate(2px, 0.5px); opacity: 0.28; }
+        27%      { transform: translate(0px, 0px); opacity: 0; }
+      }
+
+      /* After Effects Trim-Path speed whip (draws in, erases out cleanly) */
+      @keyframes kattTrimWhip {
+        0%        { stroke-dashoffset: 1; opacity: 0; }
+        6%        { opacity: 1; }
+        18%       { stroke-dashoffset: 0; opacity: 1; }
+        30%       { stroke-dashoffset: -1; opacity: 0; }
+        31%, 100% { stroke-dashoffset: 1; opacity: 0; }
+      }
+
+      /* Impact ring pop at top-right energy vertex */
+      @keyframes kattRingPop {
+        0%        { transform: scale(0.4); opacity: 0; }
+        8%        { opacity: 0.92; }
+        24%       { transform: scale(1.95); opacity: 0; }
+        25%, 100% { transform: scale(0.4); opacity: 0; }
+      }
+
+      /* Micro star glint synced to the bass hit */
+      @keyframes kattSparkPop {
+        0%        { transform: scale(0.35) rotate(0deg); opacity: 0; }
+        9%        { transform: scale(1.2) rotate(45deg); opacity: 1; }
+        24%       { transform: scale(0.4) rotate(90deg); opacity: 0; }
+        25%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0; }
       }
 
       @keyframes logicPulse {
@@ -251,8 +324,51 @@
         45%      { opacity: 0.45; transform: scale(0.95); }
       }
 
-      .title-enter {
-        animation: enterRise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      /* Katt Chromatic Bass Echo + Trim-Paths Motion Graphics */
+      .katt-stage-enter {
+        transform-origin: 124px 66px;
+        animation: kattHeroEnter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .katt-hero-beat {
+        transform-origin: 84px -24px;
+        animation: kattHeroBeat 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.68s infinite;
+      }
+
+      .katt-echo-l {
+        animation: kattEchoLogic 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.68s infinite;
+      }
+
+      .katt-echo-b {
+        animation: kattEchoBass 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.68s infinite;
+      }
+
+      .katt-whip-1 {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: kattTrimWhip 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.70s infinite;
+      }
+
+      .katt-whip-2 {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: kattTrimWhip 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.78s infinite;
+      }
+
+      .katt-whip-3 {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: kattTrimWhip 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.84s infinite;
+      }
+
+      .katt-ring-pop {
+        transform-origin: 0px 0px;
+        animation: kattRingPop 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.72s infinite;
+      }
+
+      .katt-spark-pop {
+        transform-origin: 0px 0px;
+        animation: kattSparkPop 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.72s infinite;
       }
 
       .logic-enter {
@@ -355,7 +471,15 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .title-enter,
+        .katt-stage-enter,
+        .katt-hero-beat,
+        .katt-echo-l,
+        .katt-echo-b,
+        .katt-whip-1,
+        .katt-whip-2,
+        .katt-whip-3,
+        .katt-ring-pop,
+        .katt-spark-pop,
         .logic-enter,
         .bass-enter,
         .logic-icon-anim,
@@ -376,7 +500,8 @@
           animation: none !important;
           transform: none !important;
         }
-        .title-enter,
+        .katt-stage-enter,
+        .katt-hero-beat,
         .logic-enter,
         .bass-enter,
         .deck-enter,
@@ -384,15 +509,28 @@
         .stylus-glow {
           opacity: 1 !important;
         }
+        .molle-echo-l,
+        .molle-echo-b,
+        .katt-whip-1,
+        .katt-whip-2,
+        .katt-whip-3,
+        .katt-ring-pop,
+        .katt-spark-pop,
         .bass-wave,
         .spark-a,
         .spark-b {
           opacity: 0 !important;
         }
         .bass-icon-anim { transform: rotate(-10deg) !important; }
-        .molle-sheen { display: none; }
       }
     </style>
+
+    <!-- Katt Wordmark Material 3 Tonal Fill Gradient -->
+    <linearGradient id="katt-word-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--katt-fill-top)" />
+      <stop offset="58%" stop-color="var(--katt-fill-mid)" />
+      <stop offset="100%" stop-color="var(--katt-fill-bot)" />
+    </linearGradient>
 
     <!-- KATT-01 Scalloped Label Gradient (Logic Blue -> M3 Primary -> Bass Magenta) -->
     <linearGradient id="katt-label-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -407,27 +545,31 @@
       <stop offset="50%" stop-color="#D0BCFF" stop-opacity="0.1" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.7" />
     </linearGradient>
-
-    <!-- Subtle Light-Sheen Gradient sweeping across the Katt wordmark every 6s -->
-    <linearGradient id="katt-sheen-grad" x1="-60%" y1="0%" x2="40%" y2="20%" gradientUnits="objectBoundingBox">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.45" />
-      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-      <animate attributeName="x1" values="-120%;120%;120%" keyTimes="0;0.32;1" dur="6s" repeatCount="indefinite" />
-      <animate attributeName="x2" values="-20%;220%;220%" keyTimes="0;0.32;1" dur="6s" repeatCount="indefinite" />
-    </linearGradient>
   </defs>
 
   <!-- M3 Card Container (Shape: extra-large 28dp) -->
   <rect x="1" y="1" width="798" height="166" rx="28" class="m3-surface" />
 
-  <!-- 1. Name: Katt (Font Molle 72px) -->
-  <g transform="translate(40, 90)">
-    <g class="title-enter">
-      <text x="0" y="0" class="molle-regular-italic">Katt</text>
-      <text x="0" y="0" class="molle-sheen" aria-hidden="true">Katt</text>
+  <!-- 1. Name: Katt (Style 1 — Chromatic Bass Echo + After Effects Trim-Path Accents) -->
+  <g class="katt-stage-enter" aria-label="Katt">
+    <!-- Trim-Path Speed Whips (draw in and erase cleanly on each bass drop) -->
+    <path d="M 32 34 Q 58 17 98 21" pathLength="1" stroke="var(--katt-echo-logic)" stroke-width="2.4" stroke-linecap="round" class="katt-whip-1" aria-hidden="true" />
+    <path d="M 194 31 Q 220 17 244 26" pathLength="1" stroke="var(--katt-echo-bass)" stroke-width="2.4" stroke-linecap="round" class="katt-whip-2" aria-hidden="true" />
+    <path d="M 184 98 Q 218 98 244 84" pathLength="1" stroke="var(--katt-echo-logic)" stroke-width="2.0" stroke-linecap="round" class="katt-whip-3" aria-hidden="true" />
+
+    <!-- Impact Ring + Micro Star Burst cleanly separated to the right of 'tt' -->
+    <g transform="translate(240, 54)" aria-hidden="true">
+      <circle cx="0" cy="0" r="7.5" stroke="var(--katt-echo-bass)" stroke-width="1.8" class="katt-ring-pop" />
+      <path d="M 0 -4.8 L 1.3 -1.3 L 4.8 0 L 1.3 1.3 L 0 4.8 L -1.3 1.3 L -4.8 0 L -1.3 -1.3 Z" fill="var(--katt-echo-bass)" class="katt-spark-pop" />
+    </g>
+
+    <!-- Chromatic Beat Echo Layers + Hero Wordmark -->
+    <g transform="translate(40, 90)">
+      <text x="0" y="0" class="molle-word molle-echo-l katt-echo-l" aria-hidden="true">Katt</text>
+      <text x="0" y="0" class="molle-word molle-echo-b katt-echo-b" aria-hidden="true">Katt</text>
+      <g class="katt-hero-beat">
+        <text x="0" y="0" class="molle-word molle-hero">Katt</text>
+      </g>
     </g>
   </g>
 
