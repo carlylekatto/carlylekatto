@@ -359,7 +359,7 @@
   <!-- ==================== LEFT COLUMN: Total Contributions ==================== -->
   <g transform="translate(155, 0)">
     <g class="col-left-enter">
-      <text x="0" y="80" class="stat-num-side" id="stat-total-contribs">4,300</text>
+      <text x="0" y="80" class="stat-num-side" id="stat-total-contribs">4,321</text>
       <text x="0" y="116" class="stat-title">Total Contributions</text>
       <text x="0" y="145" class="stat-date" id="stat-total-range">Nov 28, 2021 – Present</text>
     </g>
@@ -369,7 +369,7 @@
   <line x1="295" y1="28" x2="295" y2="168" class="divider-line" />
 
   <!-- ==================== CENTER HERO: Current Streak ==================== -->
-  <g class="center-hero tier-spark" id="hero-streak-group">
+  <g class="center-hero tier-blaze" id="hero-streak-group">
     <!-- Ambient Radial Glow behind the Ring (pivots cleanly around center 400, 72) -->
     <g transform="translate(400, 72)">
       <circle cx="0" cy="0" r="50" fill="var(--tier-glow)" filter="url(#flame-glow)" class="glow-orb" />
@@ -390,11 +390,11 @@
 
     <g class="col-center-enter">
       <!-- Current Streak Number inside Circle -->
-      <text x="400" y="85" class="stat-num-center" id="stat-current-streak">6</text>
+      <text x="400" y="85" class="stat-num-center" id="stat-current-streak">7</text>
 
       <!-- Subtext below Circle -->
       <text x="400" y="142" class="stat-title-center">Current Streak</text>
-      <text x="400" y="165" class="stat-date" id="stat-current-date">Dec 20 – Dec 25 · ⚡ Spark</text>
+      <text x="400" y="165" class="stat-date" id="stat-current-date">Dec 20 – Dec 26 · 🔥 Blaze</text>
     </g>
   </g>
 
